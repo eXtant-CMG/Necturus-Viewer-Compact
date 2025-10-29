@@ -21,6 +21,14 @@ export function DynamicXMLViewer({onSelection, setSelection, currentPage, setAnn
         "expan": (node, children, attributes) => <span style={{ display: 'none' }} {...attributes}>{children}</span>,
     }
 
+    const customPlugin = (node, children, attributes) => {
+
+        if (node.tagName.toLowerCase() === "line") {
+            attributes.facs = '#' + node.parentNode.getAttribute('xml:id')
+            return (<Fragment><span {...attributes}>{children}</span><br /></Fragment>)
+        }
+    }
+
     const onToolSelect = () => {
         setShowRender(!showRender);
         setSelection(null);
@@ -132,7 +140,7 @@ export function DynamicXMLViewer({onSelection, setSelection, currentPage, setAnn
                 </div>
                 <div className={"xml-container"} >
                     {showRender ? (
-                        <SelectableXmlViewer ref={containerRef} xmlString={xmlText} onSelection={onSelection} setSelection={setSelection} onZonesExtracted={setAnnoZones} customRenderers={customRenderers} />
+                        <SelectableXmlViewer ref={containerRef} xmlString={xmlText} onSelection={onSelection} setSelection={setSelection} onZonesExtracted={setAnnoZones} customRenderers={customRenderers} plugins={[customPlugin]} />
                     ) : (
                         <XMLViewer collapsible="true" initialCollapsedDepth="3" xml={xmlText} />
                     )}

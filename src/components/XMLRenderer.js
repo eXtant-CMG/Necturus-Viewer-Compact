@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { convertZonesToJson } from '../util/annotation-util';
+import {convertZonesToJson} from '../util/annotation-util';
 
 export function XMLRenderer({
                                 xmlString,
@@ -58,7 +58,8 @@ export function XMLRenderer({
 
         const extractZones = (doc) => {
             const zones = doc.getElementsByTagName('zone');
-            onZonesExtracted(convertZonesToJson(zones));
+            let result = convertZonesToJson(zones);
+            onZonesExtracted(result);
         };
 
         const defaultRenderers = {
